@@ -1,0 +1,12 @@
+environment: staging
+base_url: "https://staging.healthcare.example.com"
+api_url: "https://api-staging.healthcare.example.com"
+database:
+  host: "staging-db.example.com"
+  port: 5432
+  name: "healthcare_staging"
+  user: "staging_user"
+log_level: "WARNING"
+timeouts:
+  implicit: 5
+  explicit: 15

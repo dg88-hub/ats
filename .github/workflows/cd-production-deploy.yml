@@ -1,0 +1,21 @@
+name: CD Deploy Production
+
+on:
+    release:
+        types: [published]
+    workflow_dispatch:
+
+jobs:
+    deploy:
+        environment: production
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v3
+            - name: Setup Python
+              uses: actions/setup-python@v4
+              with:
+                  python-version: "3.10"
+            - name: Approval Check
+              run: echo "Manual approval required defined in Environment protection rules."
+            - name: Deploy to Production
+              run: echo "Deploying to Production..."

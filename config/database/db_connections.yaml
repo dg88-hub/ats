@@ -1,0 +1,12 @@
+postgres:
+  host: "localhost"
+  port: 5432
+  database: "testdb"
+  user: "testuser"
+  pool_size: 10
+
+oracle:
+  host: "oracle.example.com"
+  port: 1521
+  service: "ORCL"
+  user: "ebs_user"

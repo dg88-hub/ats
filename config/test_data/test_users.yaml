@@ -1,0 +1,11 @@
+admin_user:
+  username: "admin"
+  role: "ADMIN"
+
+standard_user:
+  username: "user"
+  role: "PATIENT"
+
+doctor_user:
+  username: "dr_house"
+  role: "DOCTOR"

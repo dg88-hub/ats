@@ -1,0 +1,30 @@
+name: CI Security Scan
+
+on:
+    pull_request:
+        branches: [main]
+    schedule:
+        - cron: "0 0 * * 0" # Weekly
+
+jobs:
+    security:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v3
+            - name: Setup Python
+              uses: actions/setup-python@v4
+              with:
+                  python-version: "3.10"
+            - name: Install dependencies
+              run: pip install poetry && poetry install
+            - name: Run Bandit (Static Analysis)
+              run: poetry run bandit -r framework/ -f json -o bandit-report.json
+            - name: Run Safety (Dependency Check)
+              run: poetry run safety check --full-report
+            - name: Upload Security Report
+              if: always()
+              uses: actions/upload-artifact@v3
+              with:
+                  name: security-reports
+                  path: |
+                      bandit-report.json

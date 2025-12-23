@@ -1,0 +1,17 @@
+name: Test Impact Analysis
+
+on:
+    pull_request:
+
+jobs:
+    impact-analysis:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v3
+              with:
+                  fetch-depth: 0
+            - name: Run Changed Tests
+              run: |
+                  # Use a tool like pytest-testmon or similar logic
+                  echo "Running tests affected by changes..."
+                  # poetry run pytest --testmon

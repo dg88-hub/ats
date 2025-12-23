@@ -1,0 +1,11 @@
+chrome:
+  args:
+    - "--no-sandbox"
+    - "--disable-dev-shm-usage"
+    - "--start-maximized"
+  prefs:
+    download.default_directory: "/tmp/downloads"
+
+firefox:
+  args:
+    - "--private"

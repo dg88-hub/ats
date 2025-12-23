@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterpriseqa-test-runner
+  namespace: qa-automation
+  labels:
+    app: test-runner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-runner
+  template:
+    metadata:
+      labels:
+        app: test-runner
+    spec:
+      containers:
+        - name: test-runner
+          image: enterpriseqa-framework:latest
+          imagePullPolicy: Always
+          command: ["/bin/sh", "-c", "sleep infinity"] # Keep alive for exec
+          env:
+            - name: ENV
+              value: "staging"
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+          volumeMounts:
+            - name: test-reports
+              mountPath: /app/resources/reports
+      volumes:
+        - name: test-reports
+          persistentVolumeClaim:
+            claimName: pvc-test-reports

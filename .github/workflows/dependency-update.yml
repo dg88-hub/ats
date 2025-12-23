@@ -1,0 +1,15 @@
+name: Dependency Updates
+
+on:
+    schedule:
+        - cron: "0 8 * * 1" # Weekly on Monday
+
+jobs:
+    update-deps:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v3
+            - name: Update Poetry Deps
+              run: |
+                  pip install poetry
+                  poetry update

@@ -1,0 +1,13 @@
+healthcare:
+  base_url: "https://api.healthcare.example.com"
+  endpoints:
+    patients: "/v1/patients"
+    appointments: "/v1/appointments"
+    medical_records: "/v1/medical-records"
+
+banking:
+  base_url: "https://api.banking.example.com"
+  endpoints:
+    accounts: "/v1/accounts"
+    transactions: "/v1/transactions"
+    payments: "/v1/payments"

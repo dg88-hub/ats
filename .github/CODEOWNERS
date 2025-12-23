@@ -1,0 +1,13 @@
+# Code Owners for EnterpriseQA Framework
+
+# Default owners for everything
+* @qa-lead @test-architect
+
+# Framework core
+/framework/ @qa-lead
+
+# Documentation
+/docs/ @qa-lead @tech-writer
+
+# CI/CD
+/.github/workflows/ @devops-team

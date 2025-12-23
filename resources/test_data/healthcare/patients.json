@@ -1,0 +1,10 @@
+{
+    "valid_patient": {
+        "name": "Alice",
+        "age": 30
+    },
+    "invalid_patient": {
+        "name": "",
+        "age": -1
+    }
+}

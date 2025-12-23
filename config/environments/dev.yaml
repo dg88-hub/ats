@@ -1,0 +1,12 @@
+environment: dev
+base_url: "https://dev.healthcare.example.com"
+api_url: "https://api-dev.healthcare.example.com"
+database:
+  host: "dev-db.example.com"
+  port: 5432
+  name: "healthcare_dev"
+  user: "dev_user"
+log_level: "DEBUG"
+timeouts:
+  implicit: 10
+  explicit: 20

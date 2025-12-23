@@ -1,0 +1,12 @@
+environment: production
+base_url: "https://healthcare.example.com"
+api_url: "https://api.healthcare.example.com"
+database:
+  host: "prod-db.example.com"
+  port: 5432
+  name: "healthcare_prod"
+  user: "readonly_user"
+log_level: "ERROR"
+timeouts:
+  implicit: 5
+  explicit: 15

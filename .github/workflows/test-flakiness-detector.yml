@@ -1,0 +1,16 @@
+name: Test Flakiness Detector
+
+on:
+    schedule:
+        - cron: "0 4 * * *"
+
+jobs:
+    detect-flaky:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v3
+            - name: Install dependencies
+              run: pip install poetry && poetry install
+            - name: Run Tests Repeatedly
+              run: |
+                  poetry run pytest tests/ -m smoke --count=5 --exitfirst

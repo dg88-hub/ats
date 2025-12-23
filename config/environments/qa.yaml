@@ -1,0 +1,12 @@
+environment: qa
+base_url: "https://qa.healthcare.example.com"
+api_url: "https://api-qa.healthcare.example.com"
+database:
+  host: "qa-db.example.com"
+  port: 5432
+  name: "healthcare_qa"
+  user: "qa_user"
+log_level: "INFO"
+timeouts:
+  implicit: 10
+  explicit: 30

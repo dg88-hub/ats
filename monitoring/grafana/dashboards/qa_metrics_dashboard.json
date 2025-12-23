@@ -1,0 +1,32 @@
+{
+    "title": "QA Metrics Dashboard",
+    "panels": [
+        {
+            "title": "Test Pass Rate",
+            "type": "gauge",
+            "targets": [
+                {
+                    "expr": "sum(test_result_passed) / sum(test_result_total) * 100"
+                }
+            ]
+        },
+        {
+            "title": "Total Defects Found",
+            "type": "stat",
+            "targets": [
+                {
+                    "expr": "sum(defects_total)"
+                }
+            ]
+        },
+        {
+            "title": "Execution Duration Trend",
+            "type": "timeseries",
+            "targets": [
+                {
+                    "expr": "avg(test_execution_time_seconds)"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,195 @@
+[tool.poetry]
+name = "enterpriseqa-masterframework"
+version = "1.0.0"
+description = "Enterprise-grade QA automation framework for healthcare, banking, and telecom"
+authors = ["Lead QA Engineer <lead.qa@example.com>"]
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/yourorg/enterpriseqa-framework"
+repository = "https://github.com/yourorg/enterpriseqa-framework"
+documentation = "https://enterpriseqa-framework.readthedocs.io"
+keywords = ["testing", "qa", "automation", "selenium", "pytest", "healthcare", "banking"]
+
+[tool.poetry.dependencies]
+# Core Python version
+python = "^3.10"
+
+# Web Testing
+selenium = "^4.16.0"                    # Web automation
+webdriver-manager = "^4.0.1"            # Auto-manage WebDriver binaries
+playwright = "^1.40.0"                  # Alternative to Selenium
+
+# API Testing
+requests = "^2.31.0"                    # REST API client
+httpx = "^0.25.2"                       # Async HTTP client
+gql = "^3.5.0"                          # GraphQL client
+zeep = "^4.2.1"                         # SOAP client
+
+# Testing Frameworks
+pytest = "^7.4.3"                       # Primary test framework
+pytest-xdist = "^3.5.0"                 # Parallel execution
+pytest-rerunfailures = "^13.0"          # Retry flaky tests
+pytest-timeout = "^2.2.0"               # Test timeouts
+pytest-html = "^4.1.1"                  # HTML reports
+pytest-cov = "^4.1.0"                   # Code coverage
+allure-pytest = "^2.13.2"               # Allure reporting
+robotframework = "^6.1.1"               # Robot Framework
+robotframework-seleniumlibrary = "^6.1.3"
+
+# Database
+SQLAlchemy = "^2.0.23"                  # ORM
+psycopg2-binary = "^2.9.9"              # PostgreSQL
+cx-Oracle = "^8.3.0"                    # Oracle DB (for EBS)
+pymongo = "^4.6.1"                      # MongoDB
+redis = "^5.0.1"                        # Redis
+
+# Data Handling
+pandas = "^2.1.4"                       # Data analysis
+openpyxl = "^3.1.2"                     # Excel (xlsx)
+xlrd = "^2.0.1"                         # Excel (xls)
+pyyaml = "^6.0.1"                       # YAML parser
+jsonschema = "^4.20.0"                  # JSON validation
+lxml = "^4.9.4"                         # XML processing
+paramiko = "^3.4.0"                     # SFTP/SSH
+
+# Performance Testing
+locust = "^2.20.0"                      # Load testing
+
+# Security Testing
+bandit = "^1.7.6"                       # Security linter
+safety = "^2.3.5"                       # Dependency security scanner
+
+# Compliance
+faker = "^21.0.0"                       # Fake data generation (for anonymization)
+
+# Utilities
+python-dotenv = "^1.0.0"                # Environment variables
+loguru = "^0.7.2"                       # Advanced logging
+tenacity = "^8.2.3"                     # Retry utilities
+python-dateutil = "^2.8.2"              # Date utilities
+cryptography = "^41.0.7"                # Encryption
+
+# Reporting & Monitoring
+prometheus-client = "^0.19.0"           # Prometheus metrics
+slack-sdk = "^3.26.2"                   # Slack notifications
+
+# Contract Testing
+pact-python = "^2.2.0"                  # Pact contract testing
+
+# Message Queues
+kafka-python = "^2.0.2"                 # Kafka client
+pika = "^1.3.2"                         # RabbitMQ client
+
+# Cloud
+boto3 = "^1.34.16"                      # AWS SDK
+azure-storage-blob = "^12.19.0"         # Azure Storage
+
+# Accessibility
+axe-selenium-python = "^2.1.6"          # Accessibility testing
+
+# Visual Testing
+pillow = "^10.1.0"                      # Image processing
+opencv-python = "^4.9.0.80"             # Computer vision
+
+[tool.poetry.group.dev.dependencies]
+# Development Tools
+black = "^23.12.1"                      # Code formatter
+isort = "^5.13.2"                       # Import sorter
+pylint = "^3.0.3"                       # Linter
+flake8 = "^7.0.0"                       # Style guide enforcement
+mypy = "^1.8.0"                         # Type checking
+pre-commit = "^3.6.0"                   # Git hooks
+ipython = "^8.19.0"                     # Enhanced Python shell
+ipdb = "^0.13.13"                       # Debugger
+
+# Documentation
+sphinx = "^7.2.6"                       # Documentation generator
+sphinx-rtd-theme = "^2.0.0"             # ReadTheDocs theme
+mkdocs = "^1.5.3"                       # Alternative docs tool
+mkdocs-material = "^9.5.3"              # Material theme
+
+[tool.poetry.group.test.dependencies]
+# Testing utilities
+pytest-mock = "^3.12.0"                 # Mocking
+responses = "^0.24.1"                   # Mock HTTP responses
+faker = "^21.0.0"                       # Fake data
+factory-boy = "^3.3.0"                  # Test fixtures
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = """
+    --verbose
+    --strict-markers
+    --tb=short
+    --cov=framework
+    --cov-report=html
+    --cov-report=term-missing
+    --alluredir=resources/reports/allure-results
+    --html=resources/reports/html-reports/report.html
+    --self-contained-html
+"""
+markers = [
+    "smoke: Smoke tests that run quickly",
+    "regression: Full regression test suite",
+    "ui: UI/Selenium tests",
+    "api: API tests",
+    "database: Database tests",
+    "security: Security tests",
+    "performance: Performance/load tests",
+    "accessibility: Accessibility tests",
+    "compliance: Compliance/regulatory tests",
+    "integration: Integration tests",
+    "e2e: End-to-end tests",
+    "slow: Tests that take significant time",
+    "flaky: Known flaky tests (quarantined)",
+    "healthcare: Healthcare domain tests",
+    "banking: Banking domain tests",
+    "ebs: Oracle EBS specific tests"
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  | \.git
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_output = 3
+include_trailing_comma = true
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["framework"]
+omit = ["*/tests/*", "*/conftest.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
